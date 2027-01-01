@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Homeware, glass and tableware</title>
+<meta name="claude:search" content="Scroll-driven, photographic website for Good Homeware, a fictional Lisbon shop for glassware and tableware. Scrolling flies the camera from a grey street into a cobalt shopfront, along a counter of glasses, cups, plates and pans, then to the furnace. Visitors pick a piece and reserve it for pickup. Immersive storefront, landing page.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Federo&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One fixed palette: cobalt (tile), porcelain, lemon, wet slate. */
+:root{--cobalt:#1c3fc4;--deep:#10267f;--tile:#f2f5ff;--lemon:#ffd84a;--slate:#17191d;--d:Federo,"Gill Sans",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--slate);color:var(--tile);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.03;margin:0;text-wrap:balance}
+p{margin:0}button,a{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--lemon);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--lemon);color:#1b1a10;font-weight:600;text-decoration:none;border-radius:2px;transition:background .2s}
+.btn:hover{background:#fff}.btn[disabled]{background:#c9cede;color:#555d77;cursor:not-allowed}
+svg.ico{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:18px clamp(16px,4vw,56px);transition:background .4s}
+header .logo{white-space:nowrap;font:28px/1 var(--d);text-decoration:none;margin-right:auto}
+header nav{display:flex;gap:28px}header nav a{text-decoration:none;padding:10px 0;border-bottom:1px solid transparent}
+header nav a:hover,header nav a.on{border-color:currentColor}
+#bag{min-height:44px;padding:0 4px;white-space:nowrap}#bag b{display:inline-grid;place-items:center;min-width:24px;height:24px;margin-left:6px;border-radius:12px;background:var(--lemon);color:#1b1a10;font-size:14px}
+header.solid{background:var(--deep)}
+@media(max-width:620px){header{gap:14px;padding-block:10px}header nav{gap:14px}header .logo{font-size:20px}header nav .opt{display:none}}
+@media(max-width:380px){header nav a:nth-child(2){display:none}}
+#track{position:relative;height:1380vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(circle at 60% 60%,#34373d,#17191d 70%)}
+#film{position:absolute;inset:-1.5%;transition:transform .9s cubic-bezier(.2,.8,.2,1);will-change:transform}#film canvas,#film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#still{opacity:0;transition:opacity .35s}#still.in{opacity:1}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(12,12,16,calc(var(--b,1)*.85)),transparent 34%),linear-gradient(#0c0e14d9,#0c0e1470 11%,transparent 24%),linear-gradient(90deg,rgba(12,14,20,calc(var(--l,1)*.72)),transparent 55%),linear-gradient(270deg,rgba(12,10,10,calc(var(--r,0)*.72)),transparent 60%)}
+.say{position:absolute;z-index:3;opacity:0;visibility:hidden}
+#s1{left:clamp(16px,4vw,56px);top:50%;transform:translateY(-50%);max-width:520px;opacity:1;visibility:visible}
+#s1 h1{font-size:clamp(52px,7.6vw,112px)}#s1 p{max-width:34ch;margin:20px 0 28px;font-size:18px}
+#s2{left:clamp(16px,4vw,56px);bottom:clamp(40px,9vh,90px);max-width:420px}
+#s2 h2,#s3 h2{font-size:clamp(40px,5vw,72px)}#s2 p{margin-top:12px}
+#s3{right:clamp(16px,6vw,110px);top:50%;transform:translateY(-50%);width:min(400px,100% - 32px)}
+#s3 blockquote{margin:18px 0 8px;font-size:20px;line-height:1.45}#s3 .role{color:#dfe4f6}
+#s3 .btn{margin-top:26px}
+#foot{position:absolute;z-index:3;left:clamp(16px,4vw,56px);right:clamp(16px,4vw,56px);bottom:24px;display:flex;justify-content:space-between;gap:16px;font-size:15px}
+@media(max-width:760px){
+ #stage::after{background:linear-gradient(0deg,rgba(12,12,16,calc(var(--b,1)*.85)),transparent 34%),linear-gradient(rgba(12,14,20,calc(.55 + var(--l,1)*.3)),transparent calc(16% + var(--l,1)*36%)),linear-gradient(0deg,rgba(12,10,10,calc(var(--r,0)*.9)),transparent 62%)}
+ #s1{top:84px;transform:none;right:16px}#s1 h1{font-size:clamp(46px,14.5vw,68px)}#s1 p{margin:12px 0 18px;font-size:16px}
+ #s3{top:auto;bottom:32px;right:16px;transform:none}#s3 blockquote{font-size:18px}#s2{right:16px;bottom:48px}}
+/* product bar */
+#bar{position:absolute;z-index:5;left:50%;bottom:clamp(18px,4vh,40px);transform:translate(-50%,160%);display:grid;grid-template-columns:auto 64px minmax(150px,1fr) auto auto;align-items:center;gap:16px;padding:10px 10px 10px 8px;background:var(--tile);color:var(--deep);border-radius:3px;transition:transform .7s cubic-bezier(.2,.9,.2,1),visibility .7s;width:min(640px,100% - 24px);visibility:hidden}
+#bar.in{transform:translate(-50%,0);visibility:visible}
+#bar .arr{display:flex}#bar .arr button{width:44px;height:48px;display:grid;place-items:center}#bar .arr button:hover{background:#dde4ff}#bar .arr button:disabled{opacity:.3}
+#bi img{display:block;height:56px;width:64px;object-fit:cover}#bar h3{font-size:25px}#bar .pr{font-weight:600}
+#bar .btn{background:var(--cobalt);color:#fff}#bar .btn:hover{background:var(--deep)}
+@media(max-width:620px){#bar{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px}#bi{display:none}#bar .pr{grid-column:2;grid-row:2;margin-top:-8px}#bar h3{font-size:22px;grid-column:2}#bar .arr,#bar .btn{grid-row:1/3}#bar .btn{grid-column:3;padding:0 18px}#bar .arr{grid-column:1}}
+/* ticket */
+#card{position:fixed;z-index:30;right:clamp(12px,4vw,56px);top:50%;width:min(380px,100% - 24px);max-height:calc(100svh - 32px);overflow:auto;background:var(--tile);color:#16235c;padding:26px;border-radius:3px;transform:translate(120%,-50%) rotate(5deg);visibility:hidden;transition:transform .7s cubic-bezier(.2,.9,.2,1),visibility .7s;box-shadow:0 30px 70px #0008}
+#card.in{transform:translate(0,-50%);visibility:visible}
+#card .x{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:26px;line-height:1}
+#card .ph{display:block;width:calc(100% + 52px);height:210px;object-fit:cover;margin:-26px -26px 18px}#card .x{background:var(--tile)}#card h2{font-size:36px;text-align:center}
+#card .c{text-align:center;margin-top:8px}#card .sz{color:#46548c;font-size:15px}
+#card .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed #9aa9dd}
+#card .q{display:flex;align-items:center;border:1px solid #9aa9dd;border-radius:2px}#card .q button{width:44px;height:44px;font-size:20px}#card .q span{min-width:26px;text-align:center}
+#card .big{font:30px/1 var(--d)}
+#card fieldset{border:0;margin:16px 0 0;padding:0}#card legend{font-weight:600;padding:0;margin-bottom:8px}
+#card .ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#card .ch button{min-height:44px;border:1px solid #9aa9dd;border-radius:2px;font-size:15px}#card .ch button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+#card .btn{width:100%;margin-top:18px}#card .btn:not([disabled]){background:var(--cobalt);color:#fff}#card .btn:not([disabled]):hover{background:var(--deep)}
+#card .rm{text-decoration:underline;min-height:44px;font-size:15px}
+@media(max-width:620px){#card{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:74svh;padding:18px;transform:translateY(115%) rotate(3deg)}#card.in{transform:none}#card .ph{width:calc(100% + 36px);height:132px;margin:-18px -18px 12px}#card h2{font-size:30px}#card .row{margin-top:12px;padding-top:12px}}
+</style>
+<header><a class="logo" href="#top">Good Homeware</a><nav><a href="#counter">Counter</a><a href="#maker">Maker</a><a class="opt" href="#visit">Visit</a></nav><button id="bag" aria-label="Open your reservations">Bag<b id="n">0</b></button></header>
+
+<main>
+<div id="track"><div id="stage">
+  <div id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:9/10)" srcset="ps/0.webp"><img id="poster" src="ls/0.webp" alt=""></picture><canvas id="gl"></canvas><img id="still" alt=""></div>
+  <div id="grain"></div><div class="say" id="s1"><h1>Lisbon, by the glass.</h1><p>Glasses, cups, plates and pans for the table you use every day.</p><a class="btn" href="#counter">See the counter</a></div>
+  <div class="say" id="s2"><h2>The long counter</h2><p>Eight pieces, laid out so you can look closely. Keep scrolling to walk along it.</p></div>
+  <div class="say" id="s3"><h2>Inês Vidal</h2><p class="role">Glassblower and founder</p><blockquote>I hold every glass up to the window before it leaves. If the light bends wrong, it goes back in the fire.</blockquote><a class="btn" href="#visit">Plan your visit</a></div>
+  <div id="foot"><span>Rua da Bica, Lisbon</span><span>Scroll to walk in</span></div>
+  <div id="bar" role="group" aria-label="Piece on the counter"><div class="arr"><button id="pv" aria-label="Previous piece"><svg class="ico" style="width:20px;height:20px" viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></svg></button><button id="nx" aria-label="Next piece"><svg class="ico" style="width:20px;height:20px" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button></div><div id="bi"></div><h3 id="bn" aria-live="polite"></h3><span class="pr" id="bp"></span><button class="btn" id="sel">Select</button></div>
+</div></div>
+
+<style>
+#all{background:var(--tile);color:#16235c;padding:clamp(64px,10vw,130px) clamp(16px,4vw,56px)}
+#all>div,#visit>div{max-width:1240px;margin:auto}#all h2,#visit h2{font-size:clamp(38px,5vw,68px)}
+#list{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 20px}
+#list button{width:100%;text-align:left;display:block}#list .f{display:block;overflow:hidden;aspect-ratio:4/5;margin-bottom:12px}
+#list img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}#list button:hover img{transform:scale(1.07)}
+#list b{display:block;font:25px/1.1 var(--d)}#list small{display:block;font-size:15px;color:#46548c;margin:4px 0}#list .pr{font-weight:600}
+@media(max-width:900px){#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}#list b{font-size:22px}}
+#visit .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:44px}
+#visit{background:var(--cobalt);padding:clamp(64px,10vw,130px) clamp(16px,4vw,56px) 28px}
+#visit h3{font-size:26px;margin-bottom:10px}#visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 20px}#visit dd{margin:0}
+#visit footer{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;margin-top:clamp(40px,6vw,72px);font-size:15px}
+#visit>.tiles{height:120px;max-width:none;margin:clamp(48px,7vw,90px) calc(-1*clamp(16px,4vw,56px)) 0;background:url(tile.webp) 0 0/480px}
+@media(max-width:760px){#visit .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="all"><div><h2>Everything on the counter</h2><ul id="list"></ul></div></section>
+<section id="visit"><div><h2>Come and hold one</h2><div class="g">
+<div><h3>Where</h3><p>Rua da Bica, Lisbon<br>The blue corner at the foot of the hill.</p></div>
+<div><h3>When</h3><dl><dt>Tue to Fri</dt><dd>10:00 to 19:00</dd><dt>Saturday</dt><dd>10:00 to 17:00</dd><dt>Sun, Mon</dt><dd>Closed</dd></dl></div>
+<div><h3>Picking up</h3><p>Reserve online and pay at the shop. We wrap every piece in paper and hold it until closing on your day.</p></div>
+</div></div><div class="tiles" id="tiles"></div><footer><span>Good Homeware, glass and tableware</span><span>hello@goodhomeware.example</span><span>Concept site. Brand, people, address and prices are samples.</span></footer></section>
+</main>
+<aside id="card" role="dialog" aria-label="Reservation"></aside>
+
+<script>
+{
+const $=i=>document.getElementById(i),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+/* ---------- Products ---------- */
+const P=[
+{n:'Ribbed tumbler',pr:14,s:'Mouth-blown glass, 28 cl',d:'Twenty ribs so it never slips from a wet hand.'},
+{n:'Coupe',pr:22,s:'Mouth-blown glass, 20 cl',d:'A low, wide bowl on a short stem. For wine, sorbet or both.'},
+{n:'Carafe',pr:38,s:'Recycled bottle glass, 90 cl',d:'Sea-green glass with a cork ball. Fits a fridge door.'},
+{n:'Espresso cup',pr:18,s:'Glazed stoneware, 8 cl, with saucer',d:'Thick walls keep the coffee hot to the last sip.'},
+{n:'Dinner plate',pr:26,s:'Glazed stoneware, 27 cm',d:'A raised rim that keeps the sauce where you put it.'},
+{n:'Milk jug',pr:34,s:'Dipped stoneware, 60 cl',d:'White stoneware with the foot dipped in cobalt by hand. No two lines match.'},
+{n:'Enamel pan',pr:58,s:'Enamelled steel, 1.8 l, with lid',d:'Goes from hob to table. Works on gas and induction.'},
+{n:'Pepper mill',pr:45,s:'Turned walnut, steel burr, 20 cm',d:'One piece of walnut, oiled by hand. Oil it again each spring.'}];
+const eur=v=>'€'+v;
+$('list').innerHTML=P.map((p,i)=>`<li><button data-i="${i}"><span class="f"><img loading="lazy" src="ware/${i}.webp" alt=""></span><b>${p.n}</b><small>${p.s}</small><span class="pr">${eur(p.pr)}</span></button></li>`).join('');
+
+/* ---------- Timeline, in screens ---------- */
+const T0=4.7,DT=.85,N=P.length,TE=T0+DT*(N-1),TM=TE+1.9,END=TM+.9;
+let cur=-1,open=false,tt=0,t=0;
+const track=$('track');
+const perT=()=>(track.offsetHeight-innerHeight)/END,yOf=v=>v*perT();
+
+/* ---------- Heavy inertia scroll (mouse wheel); touch keeps the phone's own ---------- */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let sy=scrollY,gy=sy,gliding=false,ease=2.6;
+addEventListener('wheel',e=>{if(calm||e.ctrlKey||e.target.closest('#card'))return;e.preventDefault();if(!gliding)sy=gy=scrollY;gy=clamp(gy+e.deltaY*(e.deltaMode?32:1),0,document.documentElement.scrollHeight-innerHeight);ease=3;gliding=true},{passive:false});
+for(const k of['touchstart','pointerdown','keydown'])addEventListener(k,()=>gliding=false,{passive:true});
+function go(y){if(calm){scrollTo(0,y);return}sy=scrollY;gy=clamp(y,0,document.documentElement.scrollHeight-innerHeight);ease=2;gliding=true}
+function glide(dt){if(!gliding)return;if(Math.abs(scrollY-sy)>6){gliding=false;return}sy+=(gy-sy)*(1-Math.exp(-dt*ease));if(Math.abs(gy-sy)<2){sy=gy;gliding=false}scrollTo(0,sy)}
+const spots={top:()=>0,counter:()=>yOf(T0),maker:()=>yOf(TM+.4),visit:()=>$('visit').offsetTop};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();shut();go(spots[a.hash.slice(1)]())}});
+const goTray=i=>go(yOf(T0+DT*clamp(i,0,N-1)));
+$('pv').onclick=()=>{shut();goTray(cur-1)};$('nx').onclick=()=>{shut();goTray(cur+1)};$('sel').onclick=()=>show(cur);
+addEventListener('keydown',e=>{if(e.key=='Escape')shut();if($('bar').classList.contains('in')&&!open){if(e.key=='ArrowRight')goTray(cur+1);if(e.key=='ArrowLeft')goTray(cur-1)}});
+
+/* ---------- Reservation ticket ---------- */
+let bag=[],q=1,day=0,time='',item=0,back=null;try{bag=(JSON.parse(localStorage.ghBag||'[]')).filter(b=>P[b.i])}catch{}
+const card=$('card'),save=()=>{$('n').textContent=bag.reduce((a,b)=>a+b.q,0);try{localStorage.ghBag=JSON.stringify(bag)}catch{}};save();
+const days=(()=>{const o=[],d=new Date();while(o.length<3){d.setDate(d.getDate()+1);if(d.getDay()>1)o.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}))}return o})();
+function shut(){if(!open)return;open=false;card.classList.remove('in');back?.focus({preventScroll:true})}
+function pop(){if(!open)back=document.activeElement;open=true;card.classList.add('in');card.scrollTop=0;card.querySelector('.x').focus({preventScroll:true})}
+const X='<button class="x" data-a="x" aria-label="Close">×</button>';
+function form(){const p=P[item];card.innerHTML=X+`<img class="ph" src="ware/${item}.webp" alt="${p.n}">`+`<h2>${p.n}</h2><p class="c">${p.d}</p><p class="c sz">${p.s}</p>
+<div class="row"><div class="q"><button data-a="-" aria-label="One less">−</button><span aria-live="polite">${q}</span><button data-a="+" aria-label="One more">+</button></div><span class="big">${eur(p.pr*q)}</span></div>
+<fieldset><legend>Pickup day</legend><div class="ch">${days.map((d,i)=>`<button data-d="${i}" aria-pressed="${i==day}">${d}</button>`).join('')}</div></fieldset>
+<fieldset><legend>Pickup time</legend><div class="ch">${['10:30','13:00','16:30'].map(h=>`<button data-h="${h}" aria-pressed="${h==time}">${h}</button>`).join('')}</div></fieldset>
+<button class="btn" data-a="ok" ${time?'':'disabled'}>${time?'Reserve for pickup':'Choose a pickup time'}</button><p class="c sz">Pay at the shop</p>`}
+function show(i){item=i;q=1;time='';form();pop()}
+function list(done){card.innerHTML=X+(done?`<img class="ph" src="ware/${item}.webp" alt="${P[item].n}">`+`<h2>Até já!</h2><p class="c">Reserved. We will have it wrapped for you.</p>`:`<h2>${bag.length?'Your reservations':'Nothing reserved yet'}</h2>`)+
+ (bag.length?bag.map((b,i)=>`<div class="row"><span><b>${b.q} × ${P[b.i].n}</b><br>${b.w}<br><button class="rm" data-r="${i}">Remove</button></span><span>${eur(P[b.i].pr*b.q)}</span></div>`).join('')+`<div class="row"><span>Pay at the shop</span><span class="big">${eur(bag.reduce((a,b)=>a+P[b.i].pr*b.q,0))}</span></div>`:'<p class="c">Pick a piece from the counter and choose a time to collect it.</p>')+
+ `<button class="btn" data-a="x">Back to the counter</button>`}
+card.onclick=e=>{const b=e.target.closest('button');if(!b)return;const{a,d,h,r}=b.dataset;
+ if(a=='x')return shut();
+ if(a=='ok'){bag.push({i:item,q,w:days[day]+' at '+time});save();list(true);card.scrollTop=0;card.querySelector('.x').focus({preventScroll:true});return}
+ if(r!=null){bag.splice(+r,1);save();list();card.querySelector('.x').focus({preventScroll:true});return}
+ const sel=a?`[data-a="${a}"]`:d!=null?`[data-d="${d}"]`:`[data-h="${h}"]`;
+ if(a=='+')q=Math.min(24,q+1);if(a=='-')q=Math.max(1,q-1);if(d!=null)day=+d;if(h)time=h;form();card.querySelector(sel).focus({preventScroll:true})};
+$('bag').onclick=()=>{list();pop()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+
+/* ---------- Overlay that follows the camera ---------- */
+function fade(el,o){el.style.opacity=o;el.style.visibility=o>.02?'visible':'hidden'}
+const navA=[...document.querySelectorAll('header nav a')];
+function overlay(){
+ const a=1-ss(.25,.8,t),b=ss(2.75,3.2,t)*(1-ss(3.8,4.2,t)),c=ss(TM-.25,TM+.3,t);
+ fade($('s1'),a);fade($('s2'),b);fade($('s3'),c);fade($('foot'),a);
+ $('stage').style.setProperty('--l',(innerWidth>760?Math.max(a,b):a).toFixed(3));$('stage').style.setProperty('--b',Math.max(a*.7,b).toFixed(3));$('stage').style.setProperty('--r',c.toFixed(3));
+ const on=t>T0-.35&&t<TE+.4,i=clamp(Math.round((t-T0)/DT),0,N-1);
+ $('bar').classList.toggle('in',on&&!open);
+ if(i!=cur){cur=i;const p=P[i];$('bi').innerHTML=`<img src="ware/${i}.webp" alt="">`;$('bn').textContent=p.n;$('bp').textContent=eur(p.pr);$('pv').disabled=!i;$('nx').disabled=i==N-1}
+ const past=scrollY>track.offsetHeight-80;document.querySelector('header').classList.toggle('solid',past);
+ const w=scrollY>$('visit').offsetTop-innerHeight/2?2:!past&&t>TM-.3?1:on||(past)?0:-1;navA.forEach((n,k)=>n.classList.toggle('on',k==w));
+}
+
+/* ---------- Film: rendered frames, scrubbed by scroll ---------- */
+const TS={"p":[0.0,0.0833,0.1667,0.25,0.3333,0.4167,0.5,0.5667,0.6333,0.7,0.7667,0.8333,0.9,0.9667,1.0333,1.1,1.1667,1.2333,1.3,1.3667,1.4333,1.5,1.5667,1.6333,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.9667,3.0333,3.1,3.1833,3.2667,3.35,3.4333,3.5167,3.6,3.6833,3.7667,3.85,3.9167,3.9833,4.05,4.1167,4.1833,4.25,4.3167,4.3833,4.45,4.5333,4.6167,4.7,4.7722,4.8445,4.9168,4.989,5.023,5.057,5.091,5.125,5.159,5.193,5.227,5.261,5.3332,5.4055,5.4778,5.55,5.6223,5.6945,5.7668,5.839,5.873,5.907,5.941,5.975,6.009,6.043,6.077,6.111,6.1833,6.2555,6.3277,6.4,6.4723,6.5445,6.6167,6.689,6.723,6.757,6.791,6.825,6.859,6.893,6.927,6.961,7.0333,7.1055,7.1777,7.25,7.3223,7.3945,7.4667,7.539,7.573,7.607,7.641,7.675,7.709,7.743,7.777,7.811,7.8833,7.9555,8.0277,8.1,8.1723,8.2445,8.3167,8.389,8.423,8.457,8.491,8.525,8.559,8.593,8.627,8.661,8.7332,8.8055,8.8777,8.95,9.0222,9.0945,9.1668,9.239,9.273,9.307,9.341,9.375,9.409,9.443,9.477,9.511,9.5832,9.6555,9.7278,9.8,9.8723,9.9445,10.0167,10.089,10.123,10.157,10.191,10.225,10.259,10.293,10.327,10.361,10.4333,10.5055,10.5777,10.65,10.725,10.8,10.875,10.95,10.9833,11.0167,11.05,11.0833,11.1167,11.15,11.1833,11.2167,11.25,11.2833,11.3167,11.35,11.3767,11.4033,11.43,11.4567,11.4833,11.51,11.54,11.57,11.6,11.63,11.66,11.69,11.7233,11.7567,11.79,11.8267,11.8633,11.9,11.9333,11.9667,12.0,12.0333,12.0667,12.1,12.1333,12.1667,12.2,12.25,12.3,12.35,12.4167,12.4833,12.55,12.6625,12.775,12.8875,13.0,13.1125,13.225,13.3375,13.45],"l":[0.0,0.0833,0.1667,0.25,0.3333,0.4167,0.5,0.5667,0.6333,0.7,0.7667,0.8333,0.9,0.9667,1.0333,1.1,1.1667,1.2333,1.3,1.3667,1.4333,1.5,1.5667,1.6333,1.7,1.75,1.8,1.85,1.9,1.95,2.0,2.05,2.1,2.15,2.2,2.25,2.3,2.35,2.4,2.45,2.5,2.55,2.6,2.65,2.7,2.75,2.8,2.85,2.9,2.9667,3.0333,3.1,3.1833,3.2667,3.35,3.4333,3.5167,3.6,3.6833,3.7667,3.85,3.9167,3.9833,4.05,4.1167,4.1833,4.25,4.3167,4.3833,4.45,4.5333,4.6167,4.7,4.7722,4.8445,4.9168,4.989,5.023,5.057,5.091,5.125,5.159,5.193,5.227,5.261,5.3332,5.4055,5.4778,5.55,5.6223,5.6945,5.7668,5.839,5.873,5.907,5.941,5.975,6.009,6.043,6.077,6.111,6.1833,6.2555,6.3277,6.4,6.4723,6.5445,6.6167,6.689,6.723,6.757,6.791,6.825,6.859,6.893,6.927,6.961,7.0333,7.1055,7.1777,7.25,7.3223,7.3945,7.4667,7.539,7.573,7.607,7.641,7.675,7.709,7.743,7.777,7.811,7.8833,7.9555,8.0277,8.1,8.1723,8.2445,8.3167,8.389,8.423,8.457,8.491,8.525,8.559,8.593,8.627,8.661,8.7332,8.8055,8.8777,8.95,9.0222,9.0945,9.1668,9.239,9.273,9.307,9.341,9.375,9.409,9.443,9.477,9.511,9.5832,9.6555,9.7278,9.8,9.8723,9.9445,10.0167,10.089,10.123,10.157,10.191,10.225,10.259,10.293,10.327,10.361,10.4333,10.5055,10.5777,10.65,10.725,10.8,10.875,10.95,10.9833,11.0167,11.05,11.0833,11.1167,11.15,11.1833,11.2167,11.25,11.2833,11.3167,11.35,11.3767,11.4033,11.43,11.4567,11.4833,11.51,11.54,11.57,11.6,11.63,11.66,11.69,11.7233,11.7567,11.79,11.8267,11.8633,11.9,11.9333,11.9667,12.0,12.0333,12.0667,12.1,12.1333,12.1667,12.2,12.25,12.3,12.35,12.4167,12.4833,12.55,12.6625,12.775,12.8875,13.0,13.1125,13.225,13.3375,13.45]},PK={"p": 7, "l": 7},STOPS=[0,...P.map((_,i)=>T0+DT*i),END];
+const cv=$('gl'),cx=cv.getContext('2d'),still=$('still'),film=$('film');
+let set='',ts=[],im=[],ready=[],W=1,H=1,idle=0,shown='',stillAt=-1,mx=0,my=0,px=0,py=0,snapped=true;
+function pick(){const r=$('stage').getBoundingClientRect();W=r.width;H=r.height;const k=W/H<.9?'p':'l',q=Math.min(devicePixelRatio,2);cv.width=Math.min(W*q,k=='p'?1120:1920);cv.height=cv.width*H/W;shown='';
+ if(k==set)return;set=k;ts=TS[k];im=[];ready=[];still.className='';stillAt=-1;let c=0;const next=()=>{if(k!=set||c>=PK[k])return;const e=document.createElement('script');e.src=`film/${k}${c++}.js`;e.onload=e.onerror=()=>{e.remove();next()};document.head.append(e)};next();next()}
+/* each pack file calls this with [frame number, webp as base64] pairs */
+window.shopFilm=(k,list)=>{if(k!=set)return;for(const[i,b]of list){const s=atob(b),u=new Uint8Array(s.length);for(let j=0;j<s.length;j++)u[j]=s.charCodeAt(j);const m=new Image();m.onload=()=>{if(k==set){ready[i]=1;shown=''}};m.src=URL.createObjectURL(new Blob([u],{type:'image/webp'}));im[i]=m}};
+new ResizeObserver(pick).observe($('stage'));pick();
+function near(i,d){while(i>=0&&i<ts.length&&!ready[i])i+=d;return ready[i]?i:-1}
+function put(i,a){const m=im[i],w=cv.width,h=cv.height,k=Math.max(w/m.width,h/m.height);cx.globalAlpha=a;cx.drawImage(m,(w-m.width*k)/2,(h-m.height*k)/2,m.width*k,m.height*k)}
+if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+let touching=false;addEventListener('touchstart',()=>touching=true,{passive:true});for(const k of['touchend','touchcancel'])addEventListener(k,()=>touching=false,{passive:true});
+function draw(dt){
+ let j=ts.findIndex(v=>v>t);if(j<0)j=ts.length;let a=near(j-1,-1),b=near(j,1);if(a<0)a=b;if(b<0)b=a;if(a<0)return;
+ const moving=Math.abs(tt-t)>.003;idle=moving||touching?0:idle+dt;
+ let u=a==b?0:clamp((t-ts[a])/(ts[b]-ts[a]));u=b-a>1?(u>.5?1:0):ss(.25,.75,u);if(idle>.1)u=u>.5?1:0;
+ const key=a+'_'+b+'_'+u.toFixed(2);if(key!=shown){shown=key;put(u==1?b:a,1);if(u>0&&u<1)put(b,u);cx.globalAlpha=1;for(const q of[b+1,b+2,a-1,a-2])im[q]?.decode?.().catch(()=>{})}
+ /* come to rest on a tray, then show the full-resolution photograph */
+ if(moving)snapped=false;if(idle>.3&&!gliding&&!snapped&&!open&&!calm&&t>T0-.3&&t<TE+.3){snapped=true;const i=clamp(Math.round((t-T0)/DT),0,N-1);if(Math.abs(t-T0-DT*i)>.01)go(yOf(T0+DT*i))}
+ const s=STOPS.findIndex(v=>Math.abs(v-t)<.02);if(s>=0&&idle>.08){if(stillAt!=s){stillAt=s;still.className='';const u=`${set}s/${s}.webp`;still.onload=()=>{if(stillAt==s)still.className='in'};still.src=u}else if(still.complete&&still.naturalWidth)still.className='in'}else if(s<0||moving)still.className='';
+ px+=(mx-px)*(1-Math.exp(-dt*3));py+=(my-py)*(1-Math.exp(-dt*3));const o=open&&t>T0-.5&&t<TE+.5,wide=W/H>=.9;
+ film.style.transform=o?(wide?'translateX(-6%) scale(1.14)':'translateY(-13%)'):`translate(${(-px*1.1).toFixed(2)}%,${(-py*1.1).toFixed(2)}%)`}
+{const g=document.createElement('canvas');g.width=g.height=180;const c=g.getContext('2d'),d=c.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=Math.random()*255;d.data[i+3]=255}c.putImageData(d,0,0);$('grain').style.backgroundImage=`url(${g.toDataURL()})`}
+cv.parentNode.parentNode.addEventListener('click',e=>{if($('bar').classList.contains('in')&&!e.target.closest('#bar'))show(cur)});
+
+/* ---------- Loop ---------- */
+let last=performance.now();tt=t=clamp(scrollY/perT(),0,END);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;glide(dt);
+ {tt=clamp(scrollY/perT(),0,END);t=calm?tt:t+(tt-t)*(1-Math.exp(-dt*5));if(Math.abs(tt-t)<.0004)t=tt}
+ overlay();if(scrollY<track.offsetHeight)draw(dt);requestAnimationFrame(frame)}
+window.__ov={set:v=>{scrollTo(0,yOf(v));t=tt=v},T0,DT,TM,END,show};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
